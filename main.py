@@ -1,14 +1,24 @@
 import qrcode
 
+url = input("Enter the URL: ").strip()
+file_path = "qrcode.png"
 
-url = input("enter the URL: ").strip()
+# Create instance of QRCode
+qr = qrcode.QRCode(
+    version=1,
+    error_correction=qrcode.constants.ERROR_CORRECT_L,
+    box_size=10,
+    border=4,
+)
 
-file_path = "C:\\Users\]Dell\\qrcode.png"
-
-qr = qrcode.QRCode()
+# Add data to the QR code
 qr.add_data(url)
+qr.make(fit=True)
 
-img = qr.make_image()
-image.save(file_path)
+# Create the image from the QR Code instance
+img = qr.make_image(fill_color="black", back_color="white")
 
-print("QR code was generated")
+# Save the image
+img.save(file_path)
+
+print("QR code was generated and saved as", file_path)
